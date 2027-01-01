@@ -28,7 +28,9 @@ const nextConfig: NextConfig = {
   // 設定を追加する場合は docs/architecture.md の約束に従うこと
 
   // pino / pino-pretty はサーバ専用のため、バンドルせず Node の実行時解決に任せる。
-  serverExternalPackages: ['pino', 'pino-pretty'],
+  // exceljs は、ブラウザでは同梱の dist/exceljs.min.js が使われ、サーバ側では実行しない。サーバ側もバンドルすると、
+  // 依存の unzipper が、入れていない任意の部品（@aws-sdk/client-s3）を探してビルドが止まるので、同じ扱いにする。
+  serverExternalPackages: ['pino', 'pino-pretty', 'exceljs'],
   poweredByHeader: false,
   experimental: {
     // プロキシ（src/proxy.ts）を通るリクエストの本文は、既定では 10MB までしか受け渡されない。
