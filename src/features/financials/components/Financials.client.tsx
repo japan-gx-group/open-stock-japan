@@ -87,7 +87,8 @@ const Detail = ({
 
   return (
     <div className="gt-card mt-4">
-      <div className="gt-card-head">
+      {/* 狭い画面では、名称の下にボタンを折り返す */}
+      <div className="gt-card-head max-md:flex-wrap">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="gt-card-title m-0">{figures.title}</h2>
@@ -102,7 +103,7 @@ const Detail = ({
           </div>
         </div>
         {editable && (
-          <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 md:justify-end md:shrink-0">
             <button type="button" className="gt-btn" onClick={onTogglePublish}>
               {isPublished ? <EyeOff size={14} /> : <Eye size={14} />}
               {isPublished ? '公開をやめる' : '株主に公開'}
