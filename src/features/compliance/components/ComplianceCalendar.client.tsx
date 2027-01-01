@@ -110,15 +110,16 @@ const CompletionControl = ({ task, setCompletion }: { task: ComplianceTask; setC
   );
 };
 
+// 狭い画面では、期限・内容・ボタンを縦に並べる（横に並べると、内容の列が 1〜2 文字の幅までつぶれる）
 const TaskRow = ({ task, setCompletion }: { task: ComplianceTask; setCompletion: SetCompletion | null }) => (
-  <li className="flex items-start gap-4 border-b border-border py-3 last:border-b-0 flex-wrap sm:flex-nowrap">
-    <div className="w-[132px] shrink-0">
+  <li className="flex items-start gap-4 border-b border-border py-3 last:border-b-0 max-sm:flex-col max-sm:gap-2">
+    <div className="sm:w-[132px] shrink-0 max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:gap-2">
       <div className="text-[13.5px] font-semibold text-text-heading tabular-nums whitespace-nowrap">{formatDateJa(task.dueOn)}</div>
-      <div className="mt-1">
+      <div className="sm:mt-1">
         <Badge variant={STATUS_VARIANT[task.status]}>{daysLeftLabel(task)}</Badge>
       </div>
     </div>
-    <div className="min-w-0 flex-1">
+    <div className="min-w-0 sm:flex-1">
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-[14px] font-semibold text-text-heading">{task.title}</span>
         <Badge variant="outline">{TASK_CATEGORY_LABELS[task.category]}</Badge>
@@ -134,7 +135,7 @@ const TaskRow = ({ task, setCompletion }: { task: ComplianceTask; setCompletion:
         <p className="text-[12px] text-text-muted mt-1 mb-0">関連する画面で日付を記録すると完了になります。</p>
       )}
     </div>
-    <div className="flex flex-col items-end gap-2 shrink-0">
+    <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:empty:hidden sm:flex-col sm:flex-nowrap sm:items-end sm:shrink-0">
       {task.href && (
         <Link href={task.href} className="gt-btn h-8 px-2 text-[12px]">
           関連する画面
