@@ -80,7 +80,7 @@ npm run verify   # check:migrations → lint → test → build → typecheck（
   CI が赤いままのマージと、ブランチ保護の迂回はしません。
 - 1 つの Pull Request では、1 つの Issue の範囲だけを変えます。コミットは [Conventional Commits](https://www.conventionalcommits.org/ja/)（`feat:` `fix:` `docs:` など）。
 - AI エージェントは、コミット・push・Pull Request の作成を、頼まれたときだけ行います。
-- 機能を足したり変えたりしたら、README・`docs/`・アプリ内のヘルプ（`src/components/layout/helpContent.ts`）も合わせます。
+- 機能を足したり変えたりしたら、README（日本語の `README.md` と英語の `README.en.md`）・`docs/`・アプリ内のヘルプ（`src/components/layout/helpContent.ts`）も合わせます。
 
 ## 8. 地図
 
