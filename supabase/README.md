@@ -89,7 +89,7 @@ Supabase CLI は `npx supabase …` で実行します（devDependency には追
 | ローカル DB を作り直す（スキーマのみ） | `npx supabase db reset`（= `npm run db:reset`） | `config.toml` の `[db.seed].sql_paths` は空 |
 | ローカル DB を作り直す + デモデータ | `npm run db:reset:demo`（= `npx supabase db reset --sql-paths "./seeds/demo/*.sql"`） | `--sql-paths` は `supabase/` からの相対パス |
 | 稼働中のローカル DB にデモデータを入れる | `npm run db:seed:demo`（= `node scripts/db/seed.ts demo`） | ローカル Supabase が起動していること |
-| クラウド: スキーマを反映 | `npx supabase db push` | `supabase link` 済みのプロジェクトへ |
+| クラウド: スキーマを反映 | `npx supabase db push --remote` | `supabase link` 済みのプロジェクトへ |
 | クラウド（検証用のみ）: デモデータ | `npm run db:seed:demo -- --db-url postgresql://… --force` | **本番プロジェクトでは行わない**（誤投入防止のため、`--db-url` 指定時は `--force` が無いと拒否される） |
 | マイグレーションが DDL だけかを検査 | `npm run check:migrations` | CI と lefthook の pre-commit でも自動実行 |
 
