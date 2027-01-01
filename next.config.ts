@@ -35,6 +35,9 @@ const nextConfig: NextConfig = {
     // 文書のアップロードは 20MB まで受け付ける（src/lib/documents/server.ts の MAX_DOCUMENT_BYTES）ので、
     // multipart の区切りなどの分を見込んで少し大きくする。上限そのものは Route Handler が確かめる。
     proxyClientMaxBodySize: '22mb',
+    // 既定のままだと、`next dev` を起動するたびに、更新の案内の節が AGENTS.md（開発の約束の正本）へ書き足される。
+    // Next.js の更新と脆弱性の確認は Dependabot（.github/dependabot.yml）で行うので、案内ごと止める。
+    agentUpgrade: false,
   },
   // 法令ガイド（/legal-guide）は docs/legal の Markdown をリクエスト時に読む。
   // サーバレスや standalone の出力にもこのファイルが含まれるよう、追跡の対象に明示する。
