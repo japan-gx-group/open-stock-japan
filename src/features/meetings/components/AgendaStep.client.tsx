@@ -241,8 +241,9 @@ export const AgendaStep = ({
             const mismatch = isResolution && (kind === 'board') !== (item.resolutionType === 'board');
             return (
               <li key={item.id} className="rounded-md border border-border px-4 py-3">
+                {/* 狭い画面では、議案の下にボタンを折り返す */}
                 <div className="flex items-start justify-between gap-3 flex-wrap">
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 max-sm:basis-full">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-[12px] text-text-muted tabular-nums">{index + 1}.</span>
                       <Badge variant={isResolution ? 'accent' : 'neutral'}>{optionLabel(AGENDA_ITEM_TYPES, item.itemType)}</Badge>
