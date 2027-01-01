@@ -277,7 +277,8 @@ export const Updates = () => {
 
           {selected && (
             <div className="gt-card mt-4" key={selected.id}>
-              <div className="gt-card-head">
+              {/* 狭い画面では、題名の下にボタンを折り返す */}
+              <div className="gt-card-head max-md:flex-wrap">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="gt-card-title m-0 break-words">{String(selected.title ?? '')}</h2>
@@ -289,7 +290,7 @@ export const Updates = () => {
                   </div>
                 </div>
                 {editable && (
-                  <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 md:justify-end md:shrink-0">
                     <button type="button" className="gt-btn" onClick={() => setMaterial(selected)}>
                       <Sparkles size={14} />
                       AI で下書き
