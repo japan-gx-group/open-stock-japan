@@ -88,16 +88,17 @@ const Body = ({
             <label htmlFor="draft-request" className="gt-field-label">
               AI への要望（任意）
             </label>
-            <div className="flex gap-2">
+            {/* 狭い画面では、ボタンを入力欄の下に送る */}
+            <div className="flex gap-2 max-sm:flex-wrap">
               <input
                 id="draft-request"
-                className="gt-field flex-1"
+                className="gt-field flex-1 max-sm:basis-full"
                 value={request}
                 maxLength={2000}
                 placeholder="例: 第2号議案の提案理由を詳しく / 簡潔に"
                 onChange={(event) => setRequest(event.target.value)}
               />
-              <Button type="button" onClick={draft} disabled={isDrafting}>
+              <Button type="button" className="max-sm:ml-auto" onClick={draft} disabled={isDrafting}>
                 {isDrafting ? <Loader2 className="animate-spin" /> : <Sparkles />}
                 {isDrafting ? '作成中…' : body.trim() ? '作り直す' : '下書きを作る'}
               </Button>

@@ -109,14 +109,14 @@ const ResultDialogBody = ({
       <p className="text-[14px] font-semibold text-text-heading mt-0 mb-3">{item.title}</p>
       {isResolution && (
         <>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {numberField('result-for', `賛成（${unit}）`, votesFor, setVotesFor)}
             {numberField('result-against', `反対（${unit}）`, votesAgainst, setVotesAgainst)}
             {numberField('result-abstain', `棄権（${unit}）`, votesAbstain, setVotesAbstain)}
           </div>
           {needsHeadCount(item.resolutionType) && !isWrittenResolution(meeting) && (
             <div className="mt-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {numberField('result-holders', '株主の総数（名）', totalHolders, setTotalHolders)}
                 {numberField('result-holders-for', '賛成した株主の数（名）', holdersFor, setHoldersFor)}
               </div>
