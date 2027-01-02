@@ -865,6 +865,7 @@
     align-items: center;
     padding: 0 32px;
     justify-content: space-between;
+    gap: 16px;
   }
 
   /* 本文の外側の余白。(app)/layout.tsx が全画面で 1 回だけ付ける。
@@ -978,13 +979,9 @@
   }
 
   @media (max-width: 768px) {
-    /* ヘッダーは固定高をやめて折り返し可能に */
+    /* 右の余白は本文にそろえる（左はハンバーガーの分を空けたまま） */
     .header {
-      height: auto;
-      min-height: 56px;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      padding: 0.75rem 1rem 0.75rem 4.5rem;
+      padding-right: 16px;
     }
 
     .page-content {
