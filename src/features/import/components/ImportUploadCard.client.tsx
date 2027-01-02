@@ -148,7 +148,7 @@ export const ImportUploadCard = ({ canUpload }: { canUpload: boolean }) => {
               <p className="text-[13px] text-text-main m-0">
                 「{stored.title}」（{stored.fileName}）はライブラリに保存済みです。文書の種類を選び直して、もう一度読み取れます（アップロードし直す必要はありません）。
               </p>
-              <div className="flex gap-2 mt-3">
+              <div className="flex flex-wrap gap-2 mt-3">
                 <button type="button" className="gt-btn-primary" disabled={isSending} onClick={retry}>
                   {isSending ? <Loader2 size={15} className="animate-spin" /> : <RotateCcw size={15} />}
                   {isSending ? '読み取り中…' : 'もう一度読み取る'}

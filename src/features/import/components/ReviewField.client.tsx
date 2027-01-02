@@ -2,8 +2,20 @@
 
 // 確認画面の 1 項目の入力欄。種類（数値・日付・選択肢など）はリソース定義の FieldDef から決める。
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { FieldDef } from '@/lib/resources/fields';
+
+/**
+ * 表の中の入力欄の最小の幅。読み取った値は目で確かめるものなので、途中で切れて見えないよう、値の長さに合わせて広げる。
+ * 文字の幅は見積もり（全角 13px・半角 8px）。extra は、欄の左右の余白と枠（選択の欄は矢印の分も）
+ */
+export const fitWidth = (text: string, min: number, extra = 28): string => {
+  const width = Array.from(text).reduce((total, char) => total + (/[\x20-\x7e\uff61-\uff9f]/.test(char) ? 8 : 13), extra);
+  return `${Math.min(360, Math.max(min, width))}px`;
+};
+
+/** 選択の欄の左右の余白・枠・矢印 */
+export const SELECT_EXTRA = 50;
 
 export const ReviewField = ({
   id,
@@ -33,6 +45,8 @@ export const ReviewField = ({
   const invalidStyle = error ? { borderColor: 'var(--color-danger)' } : undefined;
   const text = typeof value === 'string' ? value : '';
   const isNumeric = field.type === 'integer' || field.type === 'decimal' || field.type === 'yen' || field.type === 'percent';
+  // 入力の途中で表の列の幅が動かないよう、最初の値で決める
+  const [inputWidth] = useState(() => fitWidth(text, isNumeric ? 112 : field.type === 'date' ? 140 : 170));
 
   let control: React.ReactNode;
   if (field.type === 'boolean') {
@@ -57,7 +71,10 @@ export const ReviewField = ({
       <select
         {...common}
         className="gt-field gt-field-select w-full"
-        style={{ minWidth: compact ? '130px' : undefined, ...invalidStyle }}
+        style={{
+          minWidth: compact ? fitWidth(field.options?.find((option) => option.value === text)?.label ?? '', 130, SELECT_EXTRA) : undefined,
+          ...invalidStyle,
+        }}
         value={text}
         onChange={(event) => onChange(event.target.value)}
       >
@@ -76,7 +93,7 @@ export const ReviewField = ({
         className="gt-field w-full"
         type={field.type === 'date' ? 'date' : field.type === 'time' ? 'time' : 'text'}
         inputMode={isNumeric ? 'decimal' : undefined}
-        style={{ textAlign: isNumeric ? 'right' : undefined, minWidth: compact ? (isNumeric ? '112px' : field.type === 'date' ? '140px' : '170px') : undefined, ...invalidStyle }}
+        style={{ textAlign: isNumeric ? 'right' : undefined, minWidth: compact ? inputWidth : undefined, ...invalidStyle }}
         value={text}
         onChange={(event) => onChange(event.target.value)}
       />

@@ -96,7 +96,8 @@ const ReviewBody = ({ data, onApplied }: { data: ExtractionResponse; onApplied: 
     <>
       <div className="flex flex-col gap-4" style={{ paddingBottom: readOnly ? 0 : '72px' }}>
         <section className="gt-card" aria-label="文書">
-          <div className="gt-card-head">
+          {/* 狭い画面では、状態とボタンを文書の名前の下に送る */}
+          <div className="gt-card-head max-md:flex-wrap">
             <div style={{ minWidth: 0 }}>
               <h2 className="gt-card-title m-0 flex items-center gap-2">
                 <FileText size={17} className="shrink-0" />
@@ -106,7 +107,7 @@ const ReviewBody = ({ data, onApplied }: { data: ExtractionResponse; onApplied: 
                 {documentKindLabel(extraction.documentKind)}・{extraction.document.fileName}
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 md:shrink-0">
               <ExtractionStatusPill status={extraction.status} />
               <a href={`/api/documents/${extraction.document.id}/download`} target="_blank" rel="noopener noreferrer" className="gt-btn">
                 <ExternalLink size={14} />
