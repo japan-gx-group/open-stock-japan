@@ -19,6 +19,7 @@ export const AppTopBar = () => {
   const [spin, setSpin] = useState(0);
 
   const pageTitle = getPageTitle(pathname);
+  const organizationName = profile?.organizationName ?? 'OpenStock Japan';
 
   const handleRefresh = () => {
     setSpin(previous => previous + 360);
@@ -27,16 +28,21 @@ export const AppTopBar = () => {
 
   return (
     <header className="header">
-      <div className="flex items-center" style={{ gap: '9px', fontSize: '13px', color: 'var(--color-text-muted)' }}>
-        <span className="truncate">{profile?.organizationName ?? 'OpenStock Japan'}</span>
+      {/* 幅が足りないときは組織名だけを省略し、画面名は必ず全部見せる */}
+      <div className="flex min-w-0 items-center" style={{ gap: '9px', fontSize: '13px', color: 'var(--color-text-muted)' }}>
+        <span className="min-w-0 truncate" title={organizationName}>
+          {organizationName}
+        </span>
         {pageTitle && (
           <>
             <ChevronRight size={13} style={{ color: 'var(--color-text-subtle)', flex: 'none' }} />
-            <span style={{ color: 'var(--color-text-heading)', fontWeight: 600 }}>{pageTitle}</span>
+            <span className="shrink-0 whitespace-nowrap" style={{ color: 'var(--color-text-heading)', fontWeight: 600 }}>
+              {pageTitle}
+            </span>
           </>
         )}
       </div>
-      <div className="flex items-center" style={{ gap: '4px' }}>
+      <div className="flex shrink-0 items-center" style={{ gap: '4px' }}>
         <button type="button" className="gt-iconbtn" title="最新データに更新" onClick={handleRefresh}>
           <RefreshCw
             size={17}
