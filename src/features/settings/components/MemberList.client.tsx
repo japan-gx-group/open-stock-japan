@@ -418,7 +418,7 @@ export const MemberList = ({ showToast }: { showToast: (message: string, type: '
                         aria-label={`${member.name} のロール`}
                         value={member.role}
                         onChange={e => handleRoleChange(member.id, e.target.value)}
-                        className="gt-field"
+                        className="gt-field max-sm:min-w-[96px]"
                         title={memberRoleDescription(member.role)}
                       >
                         {ASSIGNABLE_MEMBER_ROLES.map(role => (

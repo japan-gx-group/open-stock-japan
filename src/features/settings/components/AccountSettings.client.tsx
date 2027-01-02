@@ -150,7 +150,7 @@ export const AccountSettings = () => {
         <div className="flex flex-col" style={{ gap: '14px' }}>
         {/* --- 1. プロフィール --- */}
         <Card className="flex flex-col gap-4">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-3">
             <h2 className="font-serif font-semibold text-lg text-text-heading flex items-center gap-2">
               <User size={18} className="text-primary" />
               プロフィール詳細
@@ -188,7 +188,8 @@ export const AccountSettings = () => {
             <p className="text-sm text-text-muted py-2">読み込み中...</p>
           ) : (
             <div>
-              <div className="flex items-center mb-3 gap-4">
+              {/* 狭い画面では、項目の名前を上に、値・入力欄を下に置く */}
+              <div className="flex items-center mb-3 gap-4 max-sm:flex-col max-sm:items-start max-sm:gap-1">
                 <label htmlFor="profile-name" className="w-[140px] font-semibold text-text-muted shrink-0">
                   氏名:
                 </label>
@@ -203,14 +204,14 @@ export const AccountSettings = () => {
                   <span className="font-medium text-text-main">{profile?.fullName || '—'}</span>
                 )}
               </div>
-              <div className="flex items-center mb-3 gap-4">
+              <div className="flex items-center mb-3 gap-4 max-sm:flex-col max-sm:items-start max-sm:gap-1">
                 <label className="w-[140px] font-semibold text-text-muted shrink-0">
                   メールアドレス:
                 </label>
                 {/* メール変更は再確認メールの往復が必要なため本画面では表示のみ（変更不可）。 */}
                 <span className="font-medium text-text-main">{profile?.email}</span>
               </div>
-              <div className="flex items-center mb-3 gap-4">
+              <div className="flex items-center mb-3 gap-4 max-sm:flex-col max-sm:items-start max-sm:gap-1">
                 <label htmlFor="profile-phone" className="w-[140px] font-semibold text-text-muted shrink-0">
                   電話番号:
                 </label>
@@ -239,7 +240,7 @@ export const AccountSettings = () => {
             </h2>
           </div>
           <hr className="border-border" />
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-3">
             <div className="flex items-center">
               <span className="w-[140px] font-semibold text-text-muted shrink-0">パスワード:</span>
               <span className="font-medium text-text-main tracking-[0.2em]">********</span>
@@ -262,7 +263,7 @@ export const AccountSettings = () => {
             </h2>
           </div>
           <hr className="border-danger/20" />
-          <div className="flex justify-between items-center gap-4">
+          <div className="flex justify-between items-center gap-4 max-sm:flex-col max-sm:items-start">
             <span className="text-sm text-danger font-medium">
               あなたのログイン情報とプロフィールを完全に削除します。組織に登録した株主名簿・会議などのデータは削除されません。
             </span>
