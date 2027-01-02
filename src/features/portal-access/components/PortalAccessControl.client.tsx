@@ -16,6 +16,7 @@
 //   表の列を広げないよう、状況を 1 行目、操作をその下に縦に積む（氏名＋フリガナの 2 行の行と同じ高さに収まる）。
 //   ピルと操作のラベルは、どれも「取り消し」の幅（約 64px）に収まる長さにしている（全文は title）。
 //   操作が複数ある「招待済み」「期限切れ」は、列に余裕があれば横に並び、無ければ 1 つずつ縦に並ぶ。
+//   失敗の理由は文が長く、セルに入れると 1 行が数文字になるので、ダイアログで出す。
 //
 // 状況は usePortalAccess() が画面全体で 1 回だけ読むので、行ごとにこの部品を置いてもリクエストは増えない。
 // CurrentUserProvider（社内の画面のレイアウト）の中で使うこと。
@@ -67,7 +68,7 @@ export const PortalAccessControl = ({ stakeholderId, stakeholderName, email }: P
   const { role } = useCurrentUser();
   const { statusOf, isLoading, error, reload } = usePortalAccess();
   const [isInviting, setIsInviting] = useState(false);
-  const [actionError, setActionError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<{ title: string; message: string } | null>(null);
   const [invited, setInvited] = useState<InviteResponse | null>(null);
   const [isConfirmingRevoke, setIsConfirmingRevoke] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -102,20 +103,31 @@ export const PortalAccessControl = ({ stakeholderId, stakeholderName, email }: P
       setInvited(result);
       await reload();
     } catch (caught) {
-      setActionError(errorMessage(caught, '招待に失敗しました'));
+      setActionError({ title: '招待できませんでした', message: errorMessage(caught, '招待に失敗しました') });
     } finally {
       setIsInviting(false);
     }
   };
 
   const copy = async (url: string) => {
+    setActionError(null);
     const ok = await copyText(url);
     if (!ok) {
-      setActionError('コピーできませんでした。もう一度「再招待」してリンクを表示してください');
+      setActionError({
+        title: 'コピーできませんでした',
+        message: invited
+          ? 'コピーできませんでした。リンクを選んで、手でコピーしてください'
+          : 'もう一度「再招待」して、表示されたリンクを手でコピーしてください',
+      });
       return;
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const closeInvited = () => {
+    setInvited(null);
+    setActionError(null);
   };
 
   const revoke = async () => {
@@ -173,13 +185,19 @@ export const PortalAccessControl = ({ stakeholderId, stakeholderName, email }: P
           )}
         </div>
       )}
-      {actionError && (
-        <span role="alert" className="max-w-[172px] whitespace-normal text-[12px] text-danger">
-          {actionError}
-        </span>
-      )}
 
-      <Modal isOpen={invited != null} onClose={() => setInvited(null)} title="株主ポータルへの招待" size="lg">
+      <Modal isOpen={actionError != null && invited == null} onClose={() => setActionError(null)} title={actionError?.title ?? ''} size="sm">
+        <p role="alert" className="m-0 text-[13.5px] leading-relaxed text-text-main">
+          {actionError?.message}
+        </p>
+        <div className="flex justify-end mt-5">
+          <button type="button" className="gt-btn-primary" onClick={() => setActionError(null)}>
+            閉じる
+          </button>
+        </div>
+      </Modal>
+
+      <Modal isOpen={invited != null} onClose={closeInvited} title="株主ポータルへの招待" size="lg">
         {invited && (
           <div className="text-[13.5px] leading-relaxed text-text-main">
             <p className="mt-0">
@@ -199,6 +217,11 @@ export const PortalAccessControl = ({ stakeholderId, stakeholderName, email }: P
                     {copied ? 'コピーしました' : 'コピー'}
                   </button>
                 </div>
+                {actionError && (
+                  <p role="alert" className="text-[12px] text-danger mt-2 mb-0">
+                    {actionError.message}
+                  </p>
+                )}
                 {isLocalOnlyInviteUrl(invited.inviteUrl) && (
                   <p className="text-[12px] text-warning mt-2 mb-0">
                     このリンクは localhost を指しているため、ほかの PC では開けません。公開している URL（APP_URL）を設定してから招待し直してください。
@@ -213,7 +236,7 @@ export const PortalAccessControl = ({ stakeholderId, stakeholderName, email }: P
               登録すると、この株主の保有状況と、株主に公開した情報だけを見られるようになります。
             </p>
             <div className="flex justify-end mt-5">
-              <button type="button" className="gt-btn-primary" onClick={() => setInvited(null)}>
+              <button type="button" className="gt-btn-primary" onClick={closeInvited}>
                 閉じる
               </button>
             </div>
