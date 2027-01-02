@@ -10,7 +10,7 @@ import { existingRowsOf, refExisting, refNew } from '@/lib/import/review';
 import type { ImportContext, ImportDocumentKind, ReviewCheck, ReviewRow, ReviewState, RowIssues } from '@/lib/import/types';
 import { toFormValue, type FieldDef } from '@/lib/resources/fields';
 import type { ReviewActions } from '../hooks/useImportReview';
-import { ReviewField } from './ReviewField.client';
+import { fitWidth, ReviewField, SELECT_EXTRA } from './ReviewField.client';
 
 interface GroupProps {
   spec: GroupSpec;
@@ -55,6 +55,13 @@ const RefSelect = ({
   const sourceSpec = refSpec.source ? GROUP_SPECS[refSpec.source] : null;
   const proposals = refSpec.source ? (state[refSpec.source] ?? []) : [];
   const existing = existingRowsOf(refSpec.target, context);
+  const selected = row.refs[refSpec.key] ?? '';
+  const proposalLabel = (proposal: ReviewRow, index: number) =>
+    `新規: ${sourceSpec ? rowLabel(sourceSpec, proposal, index) : proposal.key}${proposal.include ? '' : '（対象外）'}`;
+  const selectedLabel =
+    proposals.map(proposalLabel).find((_, index) => refNew(proposals[index].key) === selected) ??
+    existing.find((item) => refExisting(item.id) === selected)?.label ??
+    '';
   const name = row.names[refSpec.key];
   const match = row.matches[refSpec.key];
   if (archived) {
@@ -66,7 +73,7 @@ const RefSelect = ({
     );
   }
   return (
-    <div style={{ minWidth: compact ? '200px' : undefined }}>
+    <div style={{ minWidth: compact ? fitWidth(selectedLabel, 200, SELECT_EXTRA) : undefined }}>
       {!compact && (
         <label htmlFor={id} className="gt-field-label">
           {refSpec.label}
@@ -80,7 +87,7 @@ const RefSelect = ({
         aria-label={compact ? refSpec.label : undefined}
         aria-invalid={error ? true : undefined}
         disabled={disabled}
-        value={row.refs[refSpec.key] ?? ''}
+        value={selected}
         onChange={(event) => onChange(event.target.value)}
       >
         <option value="">{refSpec.required ? '選択してください' : '（指定なし）'}</option>
@@ -88,8 +95,7 @@ const RefSelect = ({
           <optgroup label="この取り込みで新しく作る">
             {proposals.map((proposal, index) => (
               <option key={proposal.key} value={refNew(proposal.key)}>
-                新規: {sourceSpec ? rowLabel(sourceSpec, proposal, index) : proposal.key}
-                {proposal.include ? '' : '（対象外）'}
+                {proposalLabel(proposal, index)}
               </option>
             ))}
           </optgroup>
@@ -157,7 +163,13 @@ const RowNotes = ({
       {row.include && !readOnly && row.similar.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {row.similar.map((item) => (
-            <button key={item.id} type="button" className="gt-btn" style={{ height: '28px', fontSize: '12px' }} onClick={() => actions.linkExisting(spec.key, row.key, item)}>
+            // 名前が長いと狭い画面に入りきらないため、そのときだけ文字を折り返す
+            <button
+              key={item.id}
+              type="button"
+              className="gt-btn h-7 text-[12px] max-sm:h-auto max-sm:min-h-7 max-sm:py-1 max-sm:whitespace-normal max-sm:text-left"
+              onClick={() => actions.linkExisting(spec.key, row.key, item)}
+            >
               「{item.label}」と同じ（新しく作らない）
             </button>
           ))}
@@ -497,7 +509,7 @@ export const ReviewGroup = (props: GroupProps) => {
 
   return (
     <section className="gt-card" aria-label={spec.label}>
-      <div className="gt-card-head mb-3">
+      <div className="gt-card-head mb-3 max-sm:flex-wrap">
         <div>
           <h2 className="gt-card-title m-0">{spec.label}</h2>
           {type !== 'crosscheck' && type !== 'company' && (
