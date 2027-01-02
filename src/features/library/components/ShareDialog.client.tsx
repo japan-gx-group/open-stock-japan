@@ -121,11 +121,10 @@ const VisibilitySection = ({ document, onChanged }: { document: LibraryDocument;
 
       {draft.visibility === 'restricted' && (
         <div className="mt-3 rounded-md border border-border p-3">
-          <div className="flex items-center justify-between gap-3 mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
             <span className="text-[12.5px] font-medium text-text-main">公開する株主（{draft.stakeholderIds.length} 名を選択中）</span>
             <input
-              className="gt-field"
-              style={{ height: '32px', width: '180px' }}
+              className="gt-field h-8 w-[180px] max-sm:w-full"
               placeholder="名前で絞り込む"
               aria-label="株主を名前で絞り込む"
               value={search}

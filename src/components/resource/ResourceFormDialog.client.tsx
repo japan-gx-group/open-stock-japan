@@ -110,12 +110,13 @@ const AiAssistPanel = ({
         onClick={() => setIsExpanded((previous) => !previous)}
         aria-expanded={isExpanded}
       >
-        <span className="flex items-center gap-2 text-[13px] font-semibold text-text-main">
-          <Sparkles size={15} className="text-primary" />
+        {/* 狭い画面では、説明を見出しの下の行に送る */}
+        <span className="flex items-center gap-x-2 gap-y-0.5 max-sm:flex-wrap text-[13px] font-semibold text-text-main">
+          <Sparkles size={15} className="shrink-0 text-primary" />
           AI で入力を補助
-          <span className="font-normal text-text-muted">メモや契約書の文面・PDF から項目を読み取ります</span>
+          <span className="max-sm:basis-full font-normal text-text-muted">メモや契約書の文面・PDF から項目を読み取ります</span>
         </span>
-        {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        {isExpanded ? <ChevronUp size={16} className="shrink-0" /> : <ChevronDown size={16} className="shrink-0" />}
       </button>
 
       {isExpanded && (
@@ -152,12 +153,14 @@ const AiAssistPanel = ({
                   PDF・画像を付ける
                 </Button>
                 {file && (
-                  <span className="gt-pill gt-pill-neutral">
-                    {file.name}
+                  <span className="gt-pill gt-pill-neutral max-w-full">
+                    <span className="min-w-0 truncate" title={file.name}>
+                      {file.name}
+                    </span>
                     <button
                       type="button"
                       aria-label="ファイルを外す"
-                      className="bg-transparent border-none cursor-pointer p-0 ml-1 flex"
+                      className="bg-transparent border-none cursor-pointer p-0 ml-1 flex shrink-0"
                       onClick={() => setFile(null)}
                     >
                       <X size={12} />
