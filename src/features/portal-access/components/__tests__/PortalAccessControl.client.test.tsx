@@ -129,4 +129,22 @@ describe('PortalAccessControl', () => {
     expect(document.body.textContent).toContain('メール送信が設定されていない');
     expect(fetchMock.mock.calls.filter(([url]) => url === '/api/portal-access')).toHaveLength(2);
   });
+
+  it('招待に失敗したら、理由を表のセルではなくダイアログに出す', async () => {
+    mocks.role = 'admin';
+    view = renderAll();
+    await flush();
+    fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify({ error: 'このメールアドレスのアカウントがすでにあります' }), { status: 409 }));
+    await act(async () => {
+      (row('s1').querySelector('button') as HTMLButtonElement).click();
+    });
+    await flush();
+    const dialog = document.querySelector('[role="dialog"]');
+    expect(dialog?.textContent).toContain('招待できませんでした');
+    expect(dialog?.querySelector('[role="alert"]')?.textContent).toBe('このメールアドレスのアカウントがすでにあります');
+    await act(async () => {
+      Array.from(dialog!.querySelectorAll('button')).find((button) => button.textContent === '閉じる')!.click();
+    });
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+  });
 });
